@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>[PRÉPROD] J’Y SERAI ! — Ziarra annuelle 2027 · Crée ton affiche</title>
+<meta name="description" content="Crée gratuitement ton affiche « J’Y SERAI ! » pour la Ziarra annuelle 2027 du Daara Serigne Mor Diop Ndar : ta photo, ton nom, ta localité. Sans inscription, ta photo reste sur ton téléphone.">
+<meta name="theme-color" content="#063D2E">
+<link rel="canonical" href="https://jappndal.github.io/ziarra2027/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Ziarra annuelle 2027">
+<meta property="og:title" content="J’Y SERAI ! — Crée ton affiche de la Ziarra annuelle 2027">
+<meta property="og:description" content="Ta photo, ton nom, ta localité : ton affiche officielle en 1 minute. Sans inscription, ta photo reste sur ton téléphone.">
+<meta property="og:url" content="https://jappndal.github.io/ziarra2027/">
+<meta property="og:image" content="https://jappndal.github.io/ziarra2027/assets/img/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Affiche « J’Y SERAI ! » de la Ziarra annuelle 2027">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="J’Y SERAI ! — Ziarra annuelle 2027">
+<meta name="twitter:description" content="Crée ton affiche officielle en 1 minute, sans inscription.">
+<meta name="twitter:image" content="https://jappndal.github.io/ziarra2027/assets/img/og-image.jpg">
+<link rel="icon" href="assets/img/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/Montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Cinzel-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/app.css">
+<link rel="stylesheet" href="assets/css/preprod.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="assets/img/logo_institut.png" alt="" width="40" height="46"><div><b>Ziarra annuelle 2027</b><span>Daara Serigne Mor Diop Ndar</span></div></div>
+</header>
+
+<main class="app">
+  <section class="stage" aria-label="Aperçu de l’affiche">
+    <div class="fmts" role="radiogroup" aria-label="Format de l’affiche">
+      <button type="button" role="radio" data-fmt="story" aria-checked="true">Story <small>9:16</small></button>
+      <button type="button" role="radio" data-fmt="feed" aria-checked="false">Feed <small>4:5</small></button>
+      <button type="button" role="radio" data-fmt="square" aria-checked="false">Carré <small>1:1</small></button>
+    </div>
+    <div class="cvbox" id="cvbox">
+      <canvas id="cv" role="img" aria-label="Aperçu de votre affiche J’Y SERAI !"></canvas>
+      <div class="loading" id="loading" role="status">Préparation de l’affiche…</div>
+      <p class="hint" id="hint" hidden>Glissez pour placer la photo · pincez pour zoomer</p>
+    </div>
+    <div class="photobar" id="photobar" hidden>
+      <button type="button" class="ic" id="zOut" aria-label="Dézoomer">−</button>
+      <input type="range" id="zoom" min="1" max="3" step="0.01" value="1" aria-label="Zoom de la photo">
+      <button type="button" class="ic" id="zIn" aria-label="Zoomer">+</button>
+      <button type="button" class="ghost" id="recenter">Recentrer</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Personnaliser">
+    <h1>Crée ton affiche « J’Y&nbsp;SERAI&nbsp;! »</h1>
+    <ol class="steps">
+      <li>
+        <span class="lab">1. Ton modèle</span>
+        <div class="models" role="radiogroup" aria-label="Modèle d’affiche">
+          <button type="button" role="radio" data-model="ivory" aria-checked="true"><img src="assets/img/modele-heritage-ivory.webp" alt="" width="96" height="171" loading="lazy" decoding="async"><span>Heritage Ivory</span></button>
+          <button type="button" role="radio" data-model="champagne" aria-checked="false"><img src="assets/img/modele-or-champagne.webp" alt="" width="96" height="171" loading="lazy" decoding="async"><span>Or Champagne</span></button>
+          <button type="button" role="radio" data-model="royal" aria-checked="false"><img src="assets/img/modele-royal-emerald.webp" alt="" width="96" height="171" loading="lazy" decoding="async"><span>Royal Emerald &amp; Gold <em>Nouveau</em></span></button>
+        </div>
+        <p class="msg" id="modelMsg" role="status"></p>
+      </li>
+      <li>
+        <span class="lab">2. Ta photo</span>
+        <label class="pick" for="photo"><span id="pickTxt">Choisir ma photo</span></label>
+        <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/*" class="sr">
+        <p class="msg" id="photoMsg" role="status"></p>
+      </li>
+      <li>
+        <span class="lab">3. Ton identité</span>
+        <label class="fld"><span>Prénom(s)</span><input id="fn" autocomplete="given-name" maxlength="40" enterkeyhint="next" placeholder="Ex. : Mame Diarra"></label>
+        <label class="fld"><span>Nom de famille</span><input id="ln" autocomplete="family-name" maxlength="40" enterkeyhint="next" placeholder="Ex. : Diop"></label>
+        <label class="fld"><span>Localité <small>(facultatif)</small></span><input id="city" autocomplete="address-level2" maxlength="40" enterkeyhint="done" placeholder="Ex. : Saint-Louis"></label>
+      </li>
+      <li>
+        <span class="lab">4. Partage-la</span>
+        <button type="button" class="primary" id="share">Partager (WhatsApp…)</button>
+        <div class="row">
+          <button type="button" id="dlPng">Télécharger PNG</button>
+          <button type="button" id="dlJpg">Télécharger JPEG</button>
+        </div>
+        <p class="msg" id="outMsg" role="status" aria-live="polite"></p>
+        <button type="button" class="link" id="reset">Recommencer (effacer le formulaire)</button>
+      </li>
+    </ol>
+    <p class="privacy"><b>Confidentialité :</b> ta photo et ton nom restent sur ton appareil. Rien n’est envoyé sur Internet : l’affiche est fabriquée directement dans ton navigateur.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Modèle officiel Ziarra 2027 · Conception <b>Al Khadimiyyah TV</b></p>
+  <p class="ver">AK Campaign Public v1.1.0 — préproduction (a9efcb1)</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/royal.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/preprod.js"></script>
+</body>
+</html>

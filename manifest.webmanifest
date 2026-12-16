@@ -1,0 +1,16 @@
+{
+  "name": "J’Y SERAI ! — Ziarra annuelle 2027",
+  "short_name": "Ziarra 2027",
+  "description": "Crée ton affiche « J’Y SERAI ! » pour la Ziarra annuelle 2027. Ta photo reste sur ton appareil.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#063D2E",
+  "theme_color": "#063D2E",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
