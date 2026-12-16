@@ -3,7 +3,7 @@
  * Aucune donnée n’est transmise : pas de requête réseau (CSP connect-src 'none'), pas de stockage de la photo ni du nom. */
 'use strict';
 (function () {
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.1.1';
   const PUBLIC_URL = 'https://jappndal.github.io/ziarra2027/';
   const SHARE_TEXT = 'J’Y SERAI ! Ziarra annuelle 2027 — crée ton affiche ici : ' + PUBLIC_URL;
   const PUBLIC_FORMATS = ['story', 'feed', 'square'];

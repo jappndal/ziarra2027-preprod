@@ -2,7 +2,7 @@
  * Aucune donnée n'est envoyée : les mesures restent sur le téléphone ; « Copier le rapport » place un texte dans le presse-papiers. */
 'use strict';
 (function () {
-  const RC = 'v1.1.0-rc (commit a9efcb1)';
+  const RC = 'v1.1.1-rc (commit f489962)';
   const EXP = { story: [1080, 1920], feed: [1080, 1350], square: [1080, 1080] };
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
   const badge = el('button', 'pp-badge', 'PRÉPROD · Recette'); badge.type = 'button'; badge.setAttribute('aria-haspopup', 'dialog');
